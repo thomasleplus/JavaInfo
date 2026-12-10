@@ -1,5 +1,7 @@
 # JavaInfo
 
+[![Perl](https://github.com/thomasleplus/JavaInfo/actions/workflows/perl.yml/badge.svg?branch=main)](https://github.com/thomasleplus/JavaInfo/actions?query=workflow:"Perl"+branch:main)
+
 A Perl utility to extract Java version information from compiled Java class files by analyzing their bytecode headers.
 
 ## Description
