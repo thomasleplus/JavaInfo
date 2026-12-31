@@ -31,4 +31,14 @@ like java_info( class_file( 0, 61 ) ), qr/\bJava 17\b/, 'major 61 => Java 17';
 like java_info( class_file( 0, 45 ) ), qr/\bJava 1\.0\.2\b/,
   'major 45 minor 0 => Java 1.0.2';
 
+for my $size ( 0 .. 7 ) {
+    my ( $fh, $file ) = tempfile( UNLINK => 1 );
+    binmode $fh;
+    print $fh substr( pack( 'N n n', 0xCAFEBABE, 0, 61 ), 0, $size );
+    close $fh;
+    my $output = `$^X $script "$file" 2>&1`;
+    isnt $?, 0, "reject a $size-byte header";
+    is $output, "$file: not a java class file\n", "no version or warnings for $size bytes";
+}
+
 done_testing;

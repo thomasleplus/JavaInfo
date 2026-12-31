@@ -118,7 +118,9 @@ sub process_file {
     if (open(my $FILE, '<', $file)) {
 	binmode($FILE);
 	my $buffer;
-	if (read($FILE, $buffer, 8)) {
+	my $bytes = read($FILE, $buffer, 8);
+	die "$file: could not read file ($!)\n" unless defined $bytes;
+	if ($bytes == 8) {
 	    # Unpack the first 8 bytes as two 32-bit unsigned integers (big-endian)
 	    my @fields = unpack('NN', $buffer);
 
@@ -151,7 +153,7 @@ sub process_file {
 		die "$file: not a java class file\n";
 	    }
 	} else {
-	    die "$file: could not read file ($!)\n";
+	    die "$file: not a java class file\n";
 	}
 	close($FILE);
     } else {
